@@ -167,7 +167,7 @@ function updateAuthUI(){
 
 async function uploadFile(file){
  if(!file)return null;
- const safeName=file.name.replace(/[^\w.\u0600-\u06FF-]/g,'_');
+ const safeName=file.name.replace(/[^A-Za-z0-9._-]/g,'_');
  const path=currentUser.id+'/'+Date.now()+'_'+safeName;
  const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:false});
  if(error)throw error;
