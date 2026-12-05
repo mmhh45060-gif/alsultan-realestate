@@ -1,4 +1,4 @@
-<!doctype html>
+ <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -83,6 +83,12 @@ function renderLots(){let el=$('lotsList');if(!el)return;el.innerHTML=active.lot
 function changeStatus(no,s){let l=active.lots.find(x=>x.no===no);l.status=s;if(s==='sold')l.color='#d92d20';if(s==='reserved')l.color='#c58b16';if(s==='available')l.color='#16834a';if(s==='custom')l.color=prompt('أدخل لوناً بصيغة #RRGGBB',l.color)||l.color;save();editPlan(active.id)}
 function renderMedia(){let el=$('mediaList');if(!el)return;el.innerHTML=`<p>صور: ${active.photos.length} | فيديوهات: ${active.videos.length}</p>`+(active.photos.map(x=>`<img style="width:85px;height:65px;object-fit:cover;margin:4px" src="${x.data}">`).join(''))+(active.videos.map(x=>`<div>${esc(x.name)}</div>`).join(''))}
 function viewPlan(id){let p=plans.find(x=>x.id===id);$('publicDetail').classList.remove('hidden');$('publicDetail').innerHTML=`<h2>${esc(p.name)}</h2><p>${esc(p.location)}</p>${p.file&&p.file.type.startsWith('image/')?`<img style="width:100%" src="${p.file.data}">`:''}<h3>القطع</h3>${p.lots.map(l=>`<div class="lotrow"><b>${esc(l.no)}</b><span><i class="dot" style="background:${l.color}"></i>${l.status==='sold'?'مباعة':l.status==='reserved'?'محجوزة':'متاحة'} – ${esc(l.area)} م² – ${esc(l.price)} ريال</span><a href="https://wa.me/967773747222?text=${encodeURIComponent('السلام عليكم، أستفسر عن القطعة رقم '+l.no+' في مخطط '+p.name)}">واتساب</a></div>`).join('')||'لم تسجل قطع بعد.'}<h3>صور الموقع</h3>${p.photos.map(x=>`<img style="width:110px;margin:4px" src="${x.data}">`).join('')}<h3>فيديوهات الموقع</h3>${p.videos.map(x=>`<video controls style="width:100%;max-width:300px" src="${x.data}"></video>`).join('')}`}
+ const customerView = new URLSearchParams(location.search).get('view') === 'customer';
+if (customerView) {
+  document.querySelector('nav').classList.add('hidden');
+  document.getElementById('admin').classList.add('hidden');
+  document.getElementById('public').classList.remove('hidden');
+}
 render();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
 </script></body></html>
