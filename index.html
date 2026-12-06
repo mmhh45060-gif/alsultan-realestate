@@ -9,40 +9,173 @@
 <title>السلطان للعقارات</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+
 <style>
-:root{--gold:#d7b56d;--ink:#171717;--green:#16834a;--red:#d92d20;--yellow:#c58b16;--bg:#f5f5f3}
+:root{
+ --gold:#d7b56d;
+ --ink:#171717;
+ --green:#16834a;
+ --red:#d92d20;
+ --yellow:#c58b16;
+ --bg:#f5f5f3
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:#222}
-header{background:var(--ink);color:white;padding:18px 16px;border-bottom:3px solid var(--gold)}
-header h1{margin:0;color:var(--gold);font-size:23px}
-header p{margin:6px 0 0;font-size:13px;color:#ddd}
-nav{display:flex;gap:8px;overflow:auto;padding:12px;background:white;position:sticky;top:0;z-index:3}
-button{border:0;border-radius:10px;padding:11px 14px;background:#222;color:white;font-weight:bold;cursor:pointer}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:var(--bg);
+ color:#222
+}
+header{
+ background:var(--ink);
+ color:white;
+ padding:18px 16px;
+ border-bottom:3px solid var(--gold)
+}
+header h1{
+ margin:0;
+ color:var(--gold);
+ font-size:23px
+}
+header p{
+ margin:6px 0 0;
+ font-size:13px;
+ color:#ddd
+}
+nav{
+ display:flex;
+ gap:8px;
+ overflow:auto;
+ padding:12px;
+ background:white;
+ position:sticky;
+ top:0;
+ z-index:3
+}
+button{
+ border:0;
+ border-radius:10px;
+ padding:11px 14px;
+ background:#222;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ font-family:inherit
+}
+button:disabled{opacity:.5;cursor:wait}
 button.secondary{background:#eee;color:#222}
 button.gold{background:var(--gold);color:#171717}
+button.danger{background:var(--red)}
 main{max-width:980px;margin:auto;padding:16px}
-.panel{background:white;border:1px solid #e5e5e5;border-radius:15px;padding:15px;margin:12px 0}
+.panel{
+ background:white;
+ border:1px solid #e5e5e5;
+ border-radius:15px;
+ padding:15px;
+ margin:12px 0
+}
 h2{font-size:18px;margin:0 0 12px}
+h3{font-size:16px}
 .muted{color:#777;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
-input,select{width:100%;padding:11px;border:1px solid #ccc;border-radius:9px;margin:5px 0 12px;font:inherit}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:12px
+}
+input,select{
+ width:100%;
+ padding:11px;
+ border:1px solid #ccc;
+ border-radius:9px;
+ margin:5px 0 12px;
+ font:inherit
+}
 label{font-size:13px;font-weight:bold}
-.plan{border:1px solid #ddd;border-radius:12px;padding:12px}
+.plan{
+ border:1px solid #ddd;
+ border-radius:12px;
+ padding:12px;
+ min-width:0
+}
 .plan h3{margin:0 0 8px}
-.plan img{width:100%;max-height:150px;object-fit:contain;background:#eee;border-radius:8px}
+.plan img{
+ width:100%;
+ max-height:150px;
+ object-fit:contain;
+ background:#eee;
+ border-radius:8px
+}
 .stats{display:flex;gap:8px;flex-wrap:wrap}
-.stat{padding:9px 12px;border-radius:9px;background:#f2f2f2;font-size:13px}
-#canvasWrap{position:relative;overflow:auto;border:1px solid #ddd;border-radius:10px;background:#fafafa}
-canvas{display:block;max-width:100%;touch-action:pan-x pan-y}
-.lotrow{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;padding:9px 0;gap:10px;flex-wrap:wrap}
-.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:5px}
+.stat{
+ padding:9px 12px;
+ border-radius:9px;
+ background:#f2f2f2;
+ font-size:13px
+}
+#canvasWrap{
+ position:relative;
+ overflow:auto;
+ border:1px solid #ddd;
+ border-radius:10px;
+ background:#fafafa;
+ max-height:600px
+}
+canvas{
+ display:block;
+ max-width:100%;
+ height:auto;
+ touch-action:pan-x pan-y
+}
+.lotrow{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #eee;
+ padding:9px 0;
+ gap:10px;
+ flex-wrap:wrap
+}
+.dot{
+ display:inline-block;
+ width:12px;
+ height:12px;
+ border-radius:3px;
+ margin-left:5px
+}
 .hidden{display:none!important}
-.notice{background:#fff7df;border:1px solid #ead59b;padding:12px;border-radius:10px;font-size:13px}
+.notice{
+ background:#fff7df;
+ border:1px solid #ead59b;
+ padding:12px;
+ border-radius:10px;
+ font-size:13px
+}
 a{color:#1769aa}
-.status{padding:10px;background:#f2f2f2;border-radius:9px;margin:10px 0;font-size:13px}
+.status{
+ padding:10px;
+ background:#f2f2f2;
+ border-radius:9px;
+ margin:10px 0;
+ font-size:13px;
+ overflow-wrap:anywhere
+}
+.media{
+ width:100%;
+ max-width:180px;
+ border-radius:9px;
+ margin:5px
+}
+.actions{
+ display:flex;
+ gap:6px;
+ flex-wrap:wrap;
+ margin-top:10px
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <h1>السلطان للعقارات</h1>
 <p>منصة إدارة وتسويق مخططات الأراضي – اليمن</p>
@@ -54,28 +187,45 @@ a{color:#1769aa}
 </nav>
 
 <main>
+
 <section id="public">
+
 <div class="panel">
 <h2>المخططات المنشورة</h2>
 <p class="muted">اختر مخططاً لمشاهدة القطع المتاحة وتفاصيلها.</p>
 <div id="publicPlans" class="grid">جارٍ تحميل المخططات...</div>
 </div>
+
 <div id="publicDetail" class="panel hidden"></div>
+
 </section>
 
 <section id="admin" class="hidden">
+
 <div id="loginBox" class="panel">
+
 <h2>دخول المالك</h2>
-<p class="muted">سجل الدخول بالبريد وكلمة المرور اللذين أنشأتهما لحساب المالك.</p>
+
+<p class="muted">
+سجل الدخول بالبريد وكلمة المرور اللذين أنشأتهما لحساب المالك.
+</p>
+
 <label>البريد الإلكتروني</label>
 <input id="email" type="email" placeholder="البريد الإلكتروني">
+
 <label>كلمة المرور</label>
 <input id="password" type="password" placeholder="كلمة المرور">
+
 <button class="gold" onclick="login()">دخول</button>
-<div id="loginMsg" class="status">يلزم تسجيل الدخول لإدارة المخططات.</div>
+
+<div id="loginMsg" class="status">
+يلزم تسجيل الدخول لإدارة المخططات.
+</div>
+
 </div>
 
 <div id="ownerBox" class="hidden">
+
 <div class="panel">
 <h2>لوحة إدارة المالك</h2>
 <p id="ownerEmail" class="muted"></p>
@@ -83,114 +233,293 @@ a{color:#1769aa}
 </div>
 
 <div class="panel">
-<h2>إضافة مخطط</h2>
+
+<h2>إضافة مخطط جديد</h2>
+
 <label>اسم المخطط</label>
 <input id="planName" placeholder="مثلاً: المخطط السكني">
+
 <label>الموقع / المحافظة</label>
 <input id="planLocation" placeholder="مثلاً: اليمن – مأرب">
+
 <label>ملف المخطط (PDF أو صورة)</label>
 <input id="planFile" type="file" accept="application/pdf,image/png,image/jpeg,image/webp">
+
 <label>صور الموقع</label>
 <input id="planPhotos" type="file" accept="image/*" multiple>
+
 <label>فيديوهات الموقع</label>
 <input id="planVideos" type="file" accept="video/mp4" multiple>
+
 <button class="gold" onclick="addPlan()">حفظ المخطط سحابياً</button>
-<div id="uploadMsg" class="status">الملفات تحفظ في التخزين السحابي.</div>
+
+<div id="uploadMsg" class="status">
+الملفات تحفظ في التخزين السحابي.
+</div>
+
 </div>
 
 <div class="panel">
 <h2>مخططاتي</h2>
 <div id="adminPlans">جارٍ التحميل...</div>
 </div>
+
 <div id="editor" class="panel hidden"></div>
+
 </div>
 </section>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+
+// ===================================
+// إعداد الاتصال بقاعدة البيانات
+// ===================================
+
 const SUPABASE_URL='https://ovspavzdyssveglvjbgh.supabase.co';
+
 const SUPABASE_KEY='sb_publishable_fYj0Xw01WWdMHcFlLnGRqw_BB9tvtVi';
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const db=window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
 const BUCKET='sultan-media';
 
-let plans=[],active=null,drawMode=false,points=[],currentUser=null;
-const $=id=>document.getElementById(id);
-const customerView=new URLSearchParams(location.search).get('view')==='customer';
+// ===================================
+// المتغيرات الأساسية
+// ===================================
 
-function msg(id,text){$(id).textContent=text}
+let plans=[];
+let active=null;
+let drawMode=false;
+let points=[];
+let currentUser=null;
+let mapImage=null;
+
+const $=id=>document.getElementById(id);
+
+const customerView=
+ new URLSearchParams(location.search).get('view')==='customer';
+
+const colors={
+ available:'#16834a',
+ reserved:'#c58b16',
+ sold:'#d92d20'
+};
+
+// ===================================
+// رسائل النظام
+// ===================================
+
+function msg(id,text){
+ const el=$(id);
+ if(el)el.textContent=text;
+}
+
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
+function safeUrl(url){
+ try{
+  const u=new URL(url);
+  return ['https:','http:'].includes(u.protocol)?u.href:'#';
+ }catch(e){
+  return '#';
+ }
+}
+
+// ===================================
+// التنقل بين الواجهات
+// ===================================
 
 function show(id){
+
  if(id==='admin'&&!currentUser){
+
   $('public').classList.add('hidden');
   $('admin').classList.remove('hidden');
   $('loginBox').classList.remove('hidden');
   $('ownerBox').classList.add('hidden');
+
   return;
  }
+
  $('public').classList.toggle('hidden',id!=='public');
  $('admin').classList.toggle('hidden',id!=='admin');
- if(id==='admin'&&currentUser)loadPlans();
+
+ if(id==='admin'&&currentUser){
+  loadPlans();
+ }
 }
+
+// ===================================
+// تسجيل الدخول
+// ===================================
 
 async function login(){
+
  const email=$('email').value.trim();
  const password=$('password').value;
- if(!email||!password)return msg('loginMsg','أدخل البريد وكلمة المرور.');
+
+ if(!email||!password){
+  return msg('loginMsg','أدخل البريد وكلمة المرور.');
+ }
+
  msg('loginMsg','جارٍ تسجيل الدخول...');
- const {data,error}=await db.auth.signInWithPassword({email,password});
- if(error)return msg('loginMsg','تعذر الدخول: '+error.message);
+
+ const {data,error}=await db.auth.signInWithPassword({
+  email,
+  password
+ });
+
+ if(error){
+  return msg('loginMsg','تعذر الدخول: '+error.message);
+ }
+
  currentUser=data.user;
+
  updateAuthUI();
+
  await loadPlans();
+
+ msg('loginMsg','تم تسجيل الدخول بنجاح.');
 }
 
+// ===================================
+// تسجيل الخروج
+// ===================================
+
 async function logout(){
- await db.auth.signOut();
+
+ const {error}=await db.auth.signOut();
+
+ if(error){
+  alert(error.message);
+  return;
+ }
+
  currentUser=null;
  active=null;
+
  updateAuthUI();
+
  show('public');
 }
 
+// ===================================
+// تحديث واجهة المستخدم
+// ===================================
+
 function updateAuthUI(){
+
  if(customerView){
+
   $('nav').classList.add('hidden');
   $('admin').classList.add('hidden');
   $('public').classList.remove('hidden');
+
   return;
  }
+
  $('loginBox').classList.toggle('hidden',!!currentUser);
+
  $('ownerBox').classList.toggle('hidden',!currentUser);
- if(currentUser)$('ownerEmail').textContent='حساب المالك: '+currentUser.email;
+
+ if(currentUser){
+  $('ownerEmail').textContent=
+   'حساب المالك: '+currentUser.email;
+ }
 }
+
+// ===================================
+// رفع الملفات إلى التخزين السحابي
+// ===================================
 
 async function uploadFile(file){
+
  if(!file)return null;
- const safeName=file.name.replace(/[^A-Za-z0-9._-]/g,'_');
- const path=currentUser.id+'/'+Date.now()+'_'+safeName;
- const {error}=await db.storage.from(BUCKET).upload(path,file,{upsert:false});
+
+ const safeName=file.name.replace(
+  /[^A-Za-z0-9._-]/g,'_'
+ );
+
+ const path=
+  currentUser.id+'/'+Date.now()+'_'+
+  Math.random().toString(36).slice(2,8)+'_'+safeName;
+
+ const {error}=await db.storage
+  .from(BUCKET)
+  .upload(path,file,{upsert:false});
+
  if(error)throw error;
- const {data}=db.storage.from(BUCKET).getPublicUrl(path);
- return {name:file.name,type:file.type,path,url:data.publicUrl};
+
+ const {data}=db.storage
+  .from(BUCKET)
+  .getPublicUrl(path);
+
+ return {
+  name:file.name,
+  type:file.type,
+  path,
+  url:data.publicUrl
+ };
 }
 
+// ===================================
+// إضافة مخطط
+// ===================================
+
 async function addPlan(){
- if(!currentUser)return alert('سجل دخول المالك أولاً');
+
+ if(!currentUser){
+  return alert('سجل دخول المالك أولاً');
+ }
+
  const name=$('planName').value.trim();
- if(!name)return alert('اكتب اسم المخطط أولاً');
+
+ if(!name){
+  return alert('اكتب اسم المخطط أولاً');
+ }
+
  const btn=document.querySelector('#ownerBox .gold');
+
  btn.disabled=true;
+
  msg('uploadMsg','جارٍ رفع الملفات وحفظ المخطط...');
+
  try{
+
   const f=$('planFile').files[0];
+
   const photos=[...$('planPhotos').files];
+
   const videos=[...$('planVideos').files];
+
   const file=f?await uploadFile(f):null;
+
   const photoData=[];
   const videoData=[];
-  for(const x of photos)photoData.push(await uploadFile(x));
-  for(const x of videos)videoData.push(await uploadFile(x));
+
+  for(const x of photos){
+   photoData.push(await uploadFile(x));
+  }
+
+  for(const x of videos){
+   videoData.push(await uploadFile(x));
+  }
+
   const record={
    owner_id:currentUser.id,
    name,
@@ -201,264 +530,871 @@ async function addPlan(){
    lots:[],
    published:false
   };
+
   const {error}=await db.from('plans').insert(record);
+
   if(error)throw error;
+
   $('planName').value='';
   $('planLocation').value='';
   $('planFile').value='';
   $('planPhotos').value='';
   $('planVideos').value='';
+
   msg('uploadMsg','تم حفظ المخطط بنجاح.');
+
   await loadPlans();
+
  }catch(e){
+
   msg('uploadMsg','حدث خطأ: '+e.message);
- }finally{btn.disabled=false}
+
+ }finally{
+
+  btn.disabled=false;
+
+ }
 }
 
+// ===================================
+// تحميل المخططات
+// ===================================
+
 async function loadPlans(){
- const {data,error}=await db.from('plans').select('*').order('created_at',{ascending:false});
+
+ const {data,error}=await db
+  .from('plans')
+  .select('*')
+  .order('created_at',{ascending:false});
+
  if(error){
-  $('publicPlans').textContent='تعذر تحميل المخططات: '+error.message;
-  if(currentUser)$('adminPlans').textContent=error.message;
+
+  $('publicPlans').textContent=
+   'تعذر تحميل المخططات: '+error.message;
+
+  if(currentUser){
+   $('adminPlans').textContent=error.message;
+  }
+
   return;
  }
+
  plans=data||[];
+
  render();
 }
 
-function esc(s){
- return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+// ===================================
+// عرض المخططات
+// ===================================
 
 function render(){
+
  const visible=plans.filter(p=>p.published);
+
  $('publicPlans').innerHTML=visible.map(p=>`
+
  <div class="plan">
- ${p.file&&p.file.type&&p.file.type.startsWith('image/')?`<img src="${p.file.url}">`:''}
+
+ ${
+  p.file&&p.file.type&&p.file.type.startsWith('image/')
+  ?`<img src="${safeUrl(p.file.url)}" alt="المخطط">`
+  :''
+ }
+
  <h3>${esc(p.name)}</h3>
+
  <p class="muted">${esc(p.location||'')}</p>
- <button onclick="viewPlan('${p.id}')">عرض المخطط والقطع</button>
- </div>`).join('')||'<p class="muted">لا توجد مخططات منشورة حالياً.</p>';
+
+ <div class="stats">
+  <span class="stat">القطع: ${(p.lots||[]).length}</span>
+ </div>
+
+ <button onclick="viewPlan('${esc(p.id)}')">
+ عرض المخطط والقطع
+ </button>
+
+ </div>
+
+ `).join('')||'<p class="muted">لا توجد مخططات منشورة حالياً.</p>';
 
  if(currentUser){
-  const own=plans.filter(p=>p.owner_id===currentUser.id);
+
+  const own=plans.filter(
+   p=>p.owner_id===currentUser.id
+  );
+
   $('adminPlans').innerHTML=own.map(p=>`
+
   <div class="plan">
+
   <h3>${esc(p.name)}</h3>
+
   <p class="muted">${esc(p.location||'')}</p>
+
   <div class="stats">
    <span class="stat">القطع: ${(p.lots||[]).length}</span>
    <span class="stat">${p.published?'منشور':'غير منشور'}</span>
   </div>
-  <p>
-  <button onclick="editPlan('${p.id}')">إدارة القطع</button>
-  <button class="secondary" onclick="togglePublish('${p.id}')">${p.published?'إخفاء':'نشر'}</button>
-  <button class="secondary" onclick="delPlan('${p.id}')">حذف</button>
-  </p>
-  </div>`).join('')||'<p class="muted">لم تضف مخططات بعد.</p>';
+
+  <div class="actions">
+
+  <button onclick="editPlan('${esc(p.id)}')">
+   إدارة القطع
+  </button>
+
+  <button class="secondary"
+   onclick="togglePublish('${esc(p.id)}')">
+   ${p.published?'إخفاء':'نشر'}
+  </button>
+
+  <button class="danger"
+   onclick="delPlan('${esc(p.id)}')">
+   حذف
+  </button>
+
+  </div>
+
+  </div>
+
+  `).join('')||'<p class="muted">لم تضف مخططات بعد.</p>';
  }
 }
 
+// ===================================
+// حفظ التغييرات
+// ===================================
+
 async function savePlan(p){
+
  const {error}=await db.from('plans').update({
-  name:p.name,location:p.location,file:p.file,
-  photos:p.photos,videos:p.videos,lots:p.lots,
+
+  name:p.name,
+  location:p.location,
+  file:p.file,
+  photos:p.photos,
+  videos:p.videos,
+  lots:p.lots,
   published:p.published
- }).eq('id',p.id).eq('owner_id',currentUser.id);
- if(error){alert('تعذر الحفظ: '+error.message);return false}
+
+ })
+ .eq('id',p.id)
+ .eq('owner_id',currentUser.id);
+
+ if(error){
+
+  alert('تعذر الحفظ: '+error.message);
+
+  return false;
+ }
+
  await loadPlans();
+
  return true;
 }
 
+// ===================================
+// نشر وإخفاء المخطط
+// ===================================
+
 async function togglePublish(id){
+
  const p=plans.find(x=>x.id===id);
+
  if(!p)return;
+
  p.published=!p.published;
- if(await savePlan(p))alert(p.published?'تم نشر المخطط للعملاء':'تم إخفاء المخطط');
+
+ if(await savePlan(p)){
+
+  alert(
+   p.published
+   ?'تم نشر المخطط للعملاء'
+   :'تم إخفاء المخطط'
+  );
+
+ }
 }
 
+// ===================================
+// حذف مخطط
+// ===================================
+
 async function delPlan(id){
+
  if(!confirm('هل تريد حذف المخطط؟'))return;
- const {error}=await db.from('plans').delete().eq('id',id).eq('owner_id',currentUser.id);
- if(error)return alert(error.message);
+
+ const {error}=await db
+  .from('plans')
+  .delete()
+  .eq('id',id)
+  .eq('owner_id',currentUser.id);
+
+ if(error){
+  return alert(error.message);
+ }
+
  $('editor').classList.add('hidden');
+
+ active=null;
+
  await loadPlans();
 }
 
+// ===================================
+// إدارة القطع
+// ===================================
+
 function editPlan(id){
+
  active=plans.find(x=>x.id===id);
+
  if(!active)return;
+
  $('editor').classList.remove('hidden');
- points=[];drawMode=false;
+
+ points=[];
+ drawMode=false;
+ mapImage=null;
+
  $('editor').innerHTML=`
+
  <h2>إدارة: ${esc(active.name)}</h2>
+
  <div class="grid">
- <div><label>رقم القطعة</label><input id="lotNo" placeholder="مثلاً 125"></div>
- <div><label>المساحة م²</label><input id="lotArea" type="number" placeholder="400"></div>
- <div><label>السعر بالريال اليمني</label><input id="lotPrice" placeholder="السعر"></div>
- <div><label>الحالة</label><select id="lotStatus">
+
+ <div>
+ <label>رقم القطعة</label>
+ <input id="lotNo" placeholder="مثلاً 125">
+ </div>
+
+ <div>
+ <label>المساحة م²</label>
+ <input id="lotArea" type="number" placeholder="400">
+ </div>
+
+ <div>
+ <label>السعر بالريال اليمني</label>
+ <input id="lotPrice" placeholder="السعر">
+ </div>
+
+ <div>
+ <label>الحالة</label>
+ <select id="lotStatus">
  <option value="available">متاحة</option>
  <option value="reserved">محجوزة</option>
  <option value="sold">مباعة</option>
- </select></div>
+ </select>
  </div>
- <p><button onclick="addLot()">إضافة قطعة</button>
- <button class="secondary" onclick="startDraw()">رسم حدود القطعة</button></p>
- <p class="muted">اكتب رقم القطعة ثم اضغط رسم حدود القطعة، وحدد الزوايا على الصورة ثم اضغط إنهاء الرسم.</p>
- <div id="canvasWrap"><canvas id="mapCanvas"></canvas></div>
- <button class="gold" onclick="finishDraw()">إنهاء الرسم وحفظ الحدود</button>
- <h3>القطع المسجلة</h3><div id="lotsList"></div>`;
- drawMap();renderLots();
+
+ </div>
+
+ <div class="actions">
+
+ <button onclick="addLot()">إضافة قطعة</button>
+
+ <button class="secondary" onclick="startDraw()">
+ رسم حدود القطعة
+ </button>
+
+ </div>
+
+ <p class="muted">
+ اكتب رقم القطعة واضغط رسم حدود القطعة،
+ ثم حدد الزوايا على صورة المخطط.
+ </p>
+
+ <div id="canvasWrap">
+ <canvas id="mapCanvas"></canvas>
+ </div>
+
+ <button class="gold" onclick="finishDraw()">
+ إنهاء الرسم وحفظ الحدود
+ </button>
+
+ <h3>القطع المسجلة</h3>
+
+ <div id="lotsList"></div>
+
+ `;
+
+ drawMap();
+ renderLots();
 }
+
+// ===================================
+// إضافة قطعة
+// ===================================
 
 async function addLot(){
+
  const no=$('lotNo').value.trim();
- if(!no)return alert('أدخل رقم القطعة');
- if(active.lots.some(l=>l.no===no))return alert('رقم القطعة موجود');
- const status=$('lotStatus').value;
- const colors={available:'#16834a',reserved:'#c58b16',sold:'#d92d20'};
- active.lots.push({
-  no,area:$('lotArea').value,price:$('lotPrice').value,
-  status,color:colors[status],poly:[]
- });
- if(await savePlan(active)){
-  active=plans.find(x=>x.id===active.id);
-  editPlan(active.id);
+
+ if(!no){
+  return alert('أدخل رقم القطعة');
  }
+
+ if(active.lots.some(l=>l.no===no)){
+  return alert('رقم القطعة موجود');
+ }
+
+ const status=$('lotStatus').value;
+
+ active.lots.push({
+
+  no,
+
+  area:$('lotArea').value,
+
+  price:$('lotPrice').value,
+
+  status,
+
+  color:colors[status],
+
+  poly:[]
+
+ });
+
+ const id=active.id;
+
+ if(await savePlan(active)){
+
+  active=plans.find(x=>x.id===id);
+
+  editPlan(id);
+
+ }
+
 }
 
+// ===================================
+// بدء رسم حدود القطعة
+// ===================================
+
 function startDraw(){
+
  const no=$('lotNo').value.trim();
- if(!no)return alert('اكتب رقم القطعة أولاً');
+
+ if(!no){
+  return alert('اكتب رقم القطعة أولاً');
+ }
+
  const lot=active.lots.find(x=>x.no===no);
- if(!lot)return alert('أضف القطعة أولاً ثم ارسم حدودها');
- drawMode=true;points=[];
+
+ if(!lot){
+  return alert('أضف القطعة أولاً ثم ارسم حدودها');
+ }
+
+ if(!mapImage){
+  return alert('ارفع صورة للمخطط أولاً حتى تتمكن من رسم الحدود عليها');
+ }
+
+ drawMode=true;
+
+ points=[];
+
+ redrawMap();
+
  alert('حدد زوايا القطعة على الصورة ثم اضغط إنهاء الرسم');
 }
 
+// ===================================
+// إنهاء الرسم وحفظ الحدود
+// ===================================
+
 async function finishDraw(){
+
  if(!active||!drawMode)return;
+
  const no=$('lotNo').value.trim();
+
  const lot=active.lots.find(x=>x.no===no);
+
  if(lot&&points.length>=3){
-  lot.poly=points;
+
+  lot.poly=points.map(p=>({
+   x:p.x,
+   y:p.y
+  }));
+
   drawMode=false;
+
+  const id=active.id;
+
   if(await savePlan(active)){
-   active=plans.find(x=>x.id===active.id);
-   editPlan(active.id);
+
+   active=plans.find(x=>x.id===id);
+
+   editPlan(id);
+
   }
- }else alert('حدد ثلاث نقاط على الأقل');
+
+ }else{
+
+  alert('حدد ثلاث نقاط على الأقل');
+
+ }
+
 }
+
+// ===================================
+// تجهيز صورة المخطط للرسم
+// ===================================
 
 function drawMap(){
- const c=$('mapCanvas');if(!c)return;
- const ctx=c.getContext('2d');
- const img=new Image();
- const src=active.file&&active.file.type&&active.file.type.startsWith('image/')?active.file.url:null;
- if(src){
+
+ const c=$('mapCanvas');
+
+ if(!c)return;
+
+ const src=
+  active.file&&
+  active.file.type&&
+  active.file.type.startsWith('image/')
+  ?safeUrl(active.file.url)
+  :null;
+
+ if(src&&src!=='#'){
+
+  const img=new Image();
+
   img.onload=()=>{
-   c.width=img.naturalWidth;c.height=img.naturalHeight;
-   ctx.drawImage(img,0,0);paintLots(ctx);
+
+   mapImage=img;
+
+   c.width=img.naturalWidth;
+   c.height=img.naturalHeight;
+
+   redrawMap();
+
   };
+
+  img.onerror=()=>{
+
+   mapImage=null;
+
+   c.width=900;
+   c.height=480;
+
+   redrawMap();
+
+  };
+
   img.src=src;
+
  }else{
-  c.width=900;c.height=480;
-  ctx.fillStyle='#f3f0e7';ctx.fillRect(0,0,900,480);
-  ctx.fillStyle='#555';ctx.font='24px Arial';
-  ctx.fillText(active.file?'ملف PDF – افتحه لمعاينة المخطط':'ارفع صورة للمخطط لرسم الحدود عليها',180,230);
-  paintLots(ctx);
+
+  mapImage=null;
+
+  c.width=900;
+  c.height=480;
+
+  redrawMap();
+
  }
- c.onclick=e=>{
-  if(!drawMode)return;
-  const r=c.getBoundingClientRect();
-  const point={x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height};
-  points.push(point);
-  ctx.fillStyle='#1565c0';ctx.beginPath();
-  ctx.arc(point.x,point.y,7,0,7);ctx.fill();
- };
+
 }
+
+// ===================================
+// إعادة رسم الخريطة والقطع
+// ===================================
+
+function redrawMap(){
+
+ const c=$('mapCanvas');
+
+ if(!c)return;
+
+ const ctx=c.getContext('2d');
+
+ ctx.clearRect(0,0,c.width,c.height);
+
+ if(mapImage){
+
+  ctx.drawImage(mapImage,0,0,c.width,c.height);
+
+ }else{
+
+  ctx.fillStyle='#f3f0e7';
+
+  ctx.fillRect(0,0,c.width,c.height);
+
+  ctx.fillStyle='#555';
+
+  ctx.font='24px Arial';
+
+  ctx.textAlign='center';
+
+  ctx.fillText(
+   'ارفع صورة للمخطط لرسم حدود القطع عليها',
+   c.width/2,
+   c.height/2
+  );
+
+ }
+
+ paintLots(ctx);
+
+ if(drawMode){
+
+  ctx.fillStyle='#1565c0';
+
+  points.forEach(p=>{
+
+   ctx.beginPath();
+
+   ctx.arc(p.x,p.y,7,0,Math.PI*2);
+
+   ctx.fill();
+
+  });
+
+  if(points.length>1){
+
+   ctx.beginPath();
+
+   ctx.moveTo(points[0].x,points[0].y);
+
+   points.slice(1).forEach(p=>{
+    ctx.lineTo(p.x,p.y);
+   });
+
+   ctx.strokeStyle='#1565c0';
+
+   ctx.lineWidth=3;
+
+   ctx.stroke();
+
+  }
+
+ }
+
+}
+
+// ===================================
+// رسم القطع المحفوظة
+// ===================================
 
 function paintLots(ctx){
+
+ if(!active)return;
+
  active.lots.forEach(l=>{
+
   if(l.poly&&l.poly.length>=3){
-   ctx.beginPath();ctx.moveTo(l.poly[0].x,l.poly[0].y);
-   l.poly.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));
-   ctx.closePath();ctx.fillStyle=l.color+'88';ctx.fill();
-   ctx.strokeStyle=l.color;ctx.lineWidth=3;ctx.stroke();
-   ctx.fillStyle='#111';ctx.font='bold 20px Arial';
-   ctx.fillText(l.no,l.poly[0].x,l.poly[0].y);
+
+   ctx.beginPath();
+
+   ctx.moveTo(l.poly[0].x,l.poly[0].y);
+
+   l.poly.slice(1).forEach(p=>{
+    ctx.lineTo(p.x,p.y);
+   });
+
+   ctx.closePath();
+
+   ctx.fillStyle=(l.color||colors.available)+'88';
+
+   ctx.fill();
+
+   ctx.strokeStyle=l.color||colors.available;
+
+   ctx.lineWidth=3;
+
+   ctx.stroke();
+
+   ctx.fillStyle='#111';
+
+   ctx.font='bold 20px Arial';
+
+   ctx.textAlign='center';
+
+   ctx.fillText(
+    l.no,
+    l.poly[0].x,
+    l.poly[0].y
+   );
+
   }
+
  });
+
 }
+
+// ===================================
+// استقبال النقرات على صورة المخطط
+// ===================================
+
+document.addEventListener('click',function(e){
+
+ if(e.target.id!=='mapCanvas')return;
+
+ if(!drawMode)return;
+
+ const c=e.target;
+
+ const r=c.getBoundingClientRect();
+
+ const point={
+
+  x:(e.clientX-r.left)*c.width/r.width,
+
+  y:(e.clientY-r.top)*c.height/r.height
+
+ };
+
+ points.push(point);
+
+ redrawMap();
+
+});
+
+// ===================================
+// عرض القطع المسجلة
+// ===================================
 
 function renderLots(){
- const el=$('lotsList');if(!el)return;
+
+ const el=$('lotsList');
+
+ if(!el)return;
+
  el.innerHTML=active.lots.map(l=>`
+
  <div class="lotrow">
- <span><i class="dot" style="background:${l.color}"></i>
- <b>${esc(l.no)}</b> – ${esc(l.area)} م² – ${esc(l.price)} ريال</span>
+
+ <span>
+
+ <i class="dot" style="background:${l.color}"></i>
+
+ <b>${esc(l.no)}</b>
+
+ – ${esc(l.area)} م²
+
+ – ${esc(l.price)} ريال
+
+ </span>
+
  <select onchange="changeStatus('${esc(l.no)}',this.value)">
- <option value="available" ${l.status==='available'?'selected':''}>متاحة</option>
- <option value="reserved" ${l.status==='reserved'?'selected':''}>محجوزة</option>
- <option value="sold" ${l.status==='sold'?'selected':''}>مباعة</option>
+
+ <option value="available" ${l.status==='available'?'selected':''}>
+ متاحة
+ </option>
+
+ <option value="reserved" ${l.status==='reserved'?'selected':''}>
+ محجوزة
+ </option>
+
+ <option value="sold" ${l.status==='sold'?'selected':''}>
+ مباعة
+ </option>
+
  </select>
- </div>`).join('')||'<p class="muted">لا توجد قطع مسجلة.</p>';
+
+ <button class="danger" onclick="deleteLot('${esc(l.no)}')">
+ حذف القطعة
+ </button>
+
+ </div>
+
+ `).join('')||'<p class="muted">لا توجد قطع مسجلة.</p>';
+
 }
+
+// ===================================
+// تغيير حالة القطعة
+// ===================================
 
 async function changeStatus(no,status){
+
  const lot=active.lots.find(x=>x.no===no);
+
  if(!lot)return;
+
  lot.status=status;
- lot.color={available:'#16834a',reserved:'#c58b16',sold:'#d92d20'}[status];
+
+ lot.color=colors[status];
+
+ const id=active.id;
+
  if(await savePlan(active)){
-  active=plans.find(x=>x.id===active.id);
-  editPlan(active.id);
+
+  active=plans.find(x=>x.id===id);
+
+  editPlan(id);
+
  }
+
 }
+
+// ===================================
+// حذف قطعة
+// ===================================
+
+async function deleteLot(no){
+
+ if(!confirm('هل تريد حذف هذه القطعة؟'))return;
+
+ const id=active.id;
+
+ active.lots=active.lots.filter(l=>l.no!==no);
+
+ if(await savePlan(active)){
+
+  active=plans.find(x=>x.id===id);
+
+  editPlan(id);
+
+ }
+
+}
+
+// ===================================
+// عرض المخطط للعملاء
+// ===================================
 
 function viewPlan(id){
+
  const p=plans.find(x=>x.id===id&&x.published);
+
  if(!p)return;
+
  $('publicDetail').classList.remove('hidden');
+
  $('publicDetail').innerHTML=`
+
  <h2>${esc(p.name)}</h2>
- <p>${esc(p.location)}</p>
- ${p.file?`<p><a href="${p.file.url}" target="_blank" rel="noopener">فتح ملف المخطط</a></p>`:''}
- ${p.file&&p.file.type&&p.file.type.startsWith('image/')?`<img style="width:100%" src="${p.file.url}">`:''}
+
+ <p>${esc(p.location||'')}</p>
+
+ ${
+  p.file
+  ?`<p><a href="${safeUrl(p.file.url)}" target="_blank" rel="noopener">فتح ملف المخطط</a></p>`
+  :''
+ }
+
+ ${
+  p.file&&p.file.type&&p.file.type.startsWith('image/')
+  ?`<img style="width:100%;border-radius:10px" src="${safeUrl(p.file.url)}" alt="المخطط">`
+  :''
+ }
+
  <h3>القطع</h3>
- ${(p.lots||[]).map(l=>`
- <div class="lotrow">
- <b>${esc(l.no)}</b>
- <span><i class="dot" style="background:${l.color}"></i>
- ${l.status==='sold'?'مباعة':l.status==='reserved'?'محجوزة':'متاحة'}
- – ${esc(l.area)} م² – ${esc(l.price)} ريال</span>
- <a href="https://wa.me/967773747222?text=${encodeURIComponent('السلام عليكم، أستفسر عن القطعة رقم '+l.no+' في مخطط '+p.name)}">واتساب</a>
- </div>`).join('')||'لم تسجل قطع بعد.'}
+
+ ${
+  (p.lots||[]).map(l=>`
+
+  <div class="lotrow">
+
+  <b>${esc(l.no)}</b>
+
+  <span>
+
+  <i class="dot" style="background:${l.color}"></i>
+
+  ${
+   l.status==='sold'
+   ?'مباعة'
+   :l.status==='reserved'
+   ?'محجوزة'
+   :'متاحة'
+  }
+
+  – ${esc(l.area)} م²
+
+  – ${esc(l.price)} ريال
+
+  </span>
+
+  <a href="https://wa.me/967773747222?text=${encodeURIComponent('السلام عليكم، أستفسر عن القطعة رقم '+l.no+' في مخطط '+p.name)}"
+  target="_blank" rel="noopener">
+  واتساب
+  </a>
+
+  </div>
+
+  `).join('')||'لم تسجل قطع بعد.'
+ }
+
  <h3>صور الموقع</h3>
- ${(p.photos||[]).map(x=>`<img style="width:110px;margin:4px" src="${x.url}">`).join('')}
+
+ ${
+  (p.photos||[]).map(x=>`
+  <a href="${safeUrl(x.url)}" target="_blank" rel="noopener">
+  <img class="media" src="${safeUrl(x.url)}" alt="صورة الموقع">
+  </a>
+  `).join('')
+ }
+
  <h3>فيديوهات الموقع</h3>
- ${(p.videos||[]).map(x=>`<video controls style="width:100%;max-width:300px" src="${x.url}"></video>`).join('')}
+
+ ${
+  (p.videos||[]).map(x=>`
+  <video controls class="media" style="max-width:100%" src="${safeUrl(x.url)}"></video>
+  `).join('')
+ }
+
  `;
- $('publicDetail').scrollIntoView({behavior:'smooth'});
+
+ $('publicDetail').scrollIntoView({
+  behavior:'smooth'
+ });
+
 }
 
+// ===================================
+// بدء التطبيق
+// ===================================
+
 async function init(){
- const {data}=await db.auth.getSession();
- currentUser=data.session?.user||null;
- updateAuthUI();
- await loadPlans();
- db.auth.onAuthStateChange((_event,session)=>{
-  currentUser=session?.user||null;
+
+ try{
+
+  const {data,error}=await db.auth.getSession();
+
+  if(error)throw error;
+
+  currentUser=data.session?.user||null;
+
   updateAuthUI();
-  loadPlans();
- });
- if(customerView){
-  $('nav').classList.add('hidden');
-  $('admin').classList.add('hidden');
-  $('public').classList.remove('hidden');
+
+  await loadPlans();
+
+  db.auth.onAuthStateChange((_event,session)=>{
+
+   currentUser=session?.user||null;
+
+   updateAuthUI();
+
+   loadPlans();
+
+  });
+
+  if(customerView){
+
+   $('nav').classList.add('hidden');
+
+   $('admin').classList.add('hidden');
+
+   $('public').classList.remove('hidden');
+
+  }
+
+ }catch(e){
+
+  console.error(e);
+
+  $('publicPlans').textContent=
+   'حدث خطأ في تشغيل التطبيق: '+e.message;
+
  }
+
 }
+
 init();
+
 </script>
+
 </body>
 </html>
