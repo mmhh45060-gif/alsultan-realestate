@@ -111,7 +111,6 @@ a{color:#1769aa}
 <button class="secondary" onclick="logout()">تسجيل الخروج</button>
 </div>
 
-<!-- تغيير كلمة المرور من داخل حساب المالك -->
 <div class="panel">
 <h2>أمان الحساب</h2>
 <p class="muted">يمكنك تغيير كلمة مرور حساب المالك من هنا.</p>
@@ -285,7 +284,6 @@ async function updatePassword(){
  }
 }
 
-/* وظائف تغيير كلمة المرور من لوحة المالك */
 function toggleChangePassword(){
  const box=$('changePasswordBox');
  box.classList.toggle('hidden');
@@ -853,5 +851,21 @@ async function init(){
 
 init();
 </script>
+
+<!-- تسجيل Service Worker لتفعيل خصائص PWA والتخزين المؤقت -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./pwabuilder-sw.js')
+      .then(function (registration) {
+        console.log('Service Worker registered:', registration.scope);
+      })
+      .catch(function (error) {
+        console.error('Service Worker registration failed:', error);
+      });
+  });
+}
+</script>
+
 </body>
 </html>
