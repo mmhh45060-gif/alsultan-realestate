@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -89,7 +88,6 @@ a{color:#1769aa}
 <div id="loginMsg" class="status">يلزم تسجيل الدخول لإدارة المخططات.</div>
 </div>
 
-<!-- واجهة استعادة كلمة المرور -->
 <div id="resetPasswordBox" class="panel hidden">
 <h2>تعيين كلمة مرور جديدة</h2>
 <p class="muted">أدخل كلمة المرور الجديدة لحساب المالك.</p>
@@ -111,6 +109,27 @@ a{color:#1769aa}
 <h2>لوحة إدارة المالك</h2>
 <p id="ownerEmail" class="muted"></p>
 <button class="secondary" onclick="logout()">تسجيل الخروج</button>
+</div>
+
+<!-- تغيير كلمة المرور من داخل حساب المالك -->
+<div class="panel">
+<h2>أمان الحساب</h2>
+<p class="muted">يمكنك تغيير كلمة مرور حساب المالك من هنا.</p>
+<button class="secondary" id="showChangePasswordBtn" onclick="toggleChangePassword()">تغيير كلمة المرور</button>
+
+<div id="changePasswordBox" class="hidden">
+<label>كلمة المرور الجديدة</label>
+<input id="ownerNewPassword" type="password" autocomplete="new-password" placeholder="اكتب كلمة المرور الجديدة">
+
+<label>تأكيد كلمة المرور الجديدة</label>
+<input id="ownerConfirmPassword" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور">
+
+<div class="actions">
+<button class="gold" id="changePasswordBtn" onclick="changePassword()">حفظ كلمة المرور</button>
+<button class="secondary" onclick="cancelChangePassword()">إلغاء</button>
+</div>
+<div id="changePasswordMsg" class="status">اختر كلمة مرور جديدة لا تقل عن 6 أحرف.</div>
+</div>
 </div>
 
 <div class="panel">
@@ -219,13 +238,13 @@ async function sendResetEmail(){
 
  const redirectTo=location.origin+location.pathname;
 
- const {error}=await db.auth.resetPasswordForEmail(email,{
-  redirectTo
- });
-
- if(error)return msg('loginMsg','تعذر الإرسال: '+error.message);
-
- msg('loginMsg','تم إرسال رابط الاستعادة. افتح بريدك الإلكتروني واضغط Reset password.');
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo});
+  if(error)throw error;
+  msg('loginMsg','تم إرسال رابط الاستعادة. افتح بريدك الإلكتروني واضغط رابط إعادة تعيين كلمة المرور.');
+ }catch(e){
+  msg('loginMsg','تعذر الإرسال: '+e.message);
+ }
 }
 
 async function updatePassword(){
@@ -246,27 +265,70 @@ async function updatePassword(){
 
  try{
   const {data,error}=await db.auth.updateUser({password});
-
   if(error)throw error;
 
   currentUser=data.user;
   recoveryMode=false;
-
   $('newPassword').value='';
   $('confirmPassword').value='';
-
   $('resetPasswordBox').classList.add('hidden');
   $('nav').classList.remove('hidden');
 
   updateAuthUI();
   show('admin');
-
   msg('loginMsg','تم تغيير كلمة المرور بنجاح.');
-
   history.replaceState(null,'',location.pathname);
-
  }catch(e){
   msg('resetMsg','تعذر تغيير كلمة المرور: '+e.message);
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+/* وظائف تغيير كلمة المرور من لوحة المالك */
+function toggleChangePassword(){
+ const box=$('changePasswordBox');
+ box.classList.toggle('hidden');
+ msg('changePasswordMsg','اختر كلمة مرور جديدة لا تقل عن 6 أحرف.');
+}
+
+function cancelChangePassword(){
+ $('ownerNewPassword').value='';
+ $('ownerConfirmPassword').value='';
+ $('changePasswordBox').classList.add('hidden');
+ msg('changePasswordMsg','');
+}
+
+async function changePassword(){
+ if(!currentUser){
+  return msg('changePasswordMsg','انتهت جلسة الدخول. سجل الدخول مرة أخرى.');
+ }
+
+ const password=$('ownerNewPassword').value;
+ const confirm=$('ownerConfirmPassword').value;
+
+ if(password.length<6){
+  return msg('changePasswordMsg','كلمة المرور يجب أن تكون 6 أحرف على الأقل.');
+ }
+ if(password!==confirm){
+  return msg('changePasswordMsg','كلمتا المرور غير متطابقتين.');
+ }
+
+ const btn=$('changePasswordBtn');
+ btn.disabled=true;
+ msg('changePasswordMsg','جارٍ تحديث كلمة المرور...');
+
+ try{
+  const {error}=await db.auth.updateUser({password});
+  if(error)throw error;
+
+  $('ownerNewPassword').value='';
+  $('ownerConfirmPassword').value='';
+  $('changePasswordBox').classList.add('hidden');
+  msg('changePasswordMsg','تم تغيير كلمة المرور بنجاح.');
+  alert('تم تغيير كلمة المرور بنجاح.');
+ }catch(e){
+  msg('changePasswordMsg','تعذر تغيير كلمة المرور: '+e.message);
  }finally{
   btn.disabled=false;
  }
@@ -324,7 +386,6 @@ async function uploadFile(file){
  if(error)throw error;
 
  const {data}=db.storage.from(BUCKET).getPublicUrl(path);
-
  return {name:file.name,type:file.type,path,url:data.publicUrl};
 }
 
@@ -372,7 +433,6 @@ async function addPlan(){
 
   msg('uploadMsg','تم حفظ المخطط بنجاح.');
   await loadPlans();
-
  }catch(e){
   msg('uploadMsg','حدث خطأ: '+e.message);
  }finally{
