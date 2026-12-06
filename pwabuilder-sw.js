@@ -1,47 +1,66 @@
-// This is the "Offline page" service worker
+// Service Worker للسلطان للعقارات
+// يعتمد على الموقع المنشور مباشرة، ويستخدم التخزين المؤقت للعرض دون اتصال فقط.
 
-importScripts('https://storage.googleapis.com/workbox-cdn/releases/5.1.2/workbox-sw.js');
+const CACHE_NAME = "sultan-site-v2";
+const OLD_CACHES = ["pwabuilder-page"];
 
-const CACHE = "pwabuilder-page";
-
-// TODO: replace the following with the correct offline fallback page i.e.: const offlineFallbackPage = "offline.html";
-const offlineFallbackPage = "ToDo-replace-this-name.html";
-
-self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
+self.addEventListener("install", (event) => {
+  self.skipWaiting();
 });
 
-self.addEventListener('install', async (event) => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => cache.add(offlineFallbackPage))
-  );
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+
+    await Promise.all(
+      keys
+        .filter((key) =>
+          OLD_CACHES.includes(key) ||
+          (key.startsWith("sultan-site-") && key !== CACHE_NAME)
+        )
+        .map((key) => caches.delete(key))
+    );
+
+    await self.clients.claim();
+  })());
 });
 
-if (workbox.navigationPreload.isSupported()) {
-  workbox.navigationPreload.enable();
-}
+self.addEventListener("fetch", (event) => {
+  if (
+    event.request.method !== "GET" ||
+    event.request.mode !== "navigate"
+  ) return;
 
-self.addEventListener('fetch', (event) => {
-  if (event.request.mode === 'navigate') {
-    event.respondWith((async () => {
-      try {
-        const preloadResp = await event.preloadResponse;
+  event.respondWith((async () => {
+    try {
+      // تحميل أحدث نسخة من الموقع عند وجود الإنترنت
+      const response = await fetch(event.request, {
+        cache: "no-store"
+      });
 
-        if (preloadResp) {
-          return preloadResp;
-        }
-
-        const networkResp = await fetch(event.request);
-        return networkResp;
-      } catch (error) {
-
-        const cache = await caches.open(CACHE);
-        const cachedResp = await cache.match(offlineFallbackPage);
-        return cachedResp;
+      if (response && response.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(event.request, response.clone());
       }
-    })());
-  }
+
+      return response;
+
+    } catch (error) {
+      // استخدام النسخة المحفوظة فقط عند انقطاع الإنترنت
+      const cache = await caches.open(CACHE_NAME);
+      const cached = await cache.match(event.request);
+
+      if (cached) return cached;
+
+      return new Response(
+        '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>السلطان للعقارات</title><body style="font-family:Tahoma,Arial,sans-serif;padding:24px"><h2>لا يوجد اتصال بالإنترنت</h2><p>اتصل بالإنترنت ثم أعد فتح منصة السلطان للعقارات.</p></body></html>',
+        {
+          headers: {
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          status: 503
+        }
+      );
+    }
+  })());
 });
