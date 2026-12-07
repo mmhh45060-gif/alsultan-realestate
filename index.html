@@ -45,6 +45,15 @@ a{color:#1769aa}
 .status{padding:10px;background:#f2f2f2;border-radius:9px;margin:10px 0;font-size:13px;overflow-wrap:anywhere}
 .media{width:100%;max-width:180px;border-radius:9px;margin:5px}
 .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.contact-box{margin-top:14px;padding:14px;border:1px solid #e5d5ad;border-radius:12px;background:#fffaf0}
+.contact-box h3{margin:0 0 10px;color:#171717}
+.contact-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #eee}
+.contact-item:last-child{border-bottom:0}
+.contact-number{font-weight:bold;direction:ltr;text-align:left}
+.contact-actions{display:flex;gap:7px;flex-wrap:wrap}
+.contact-actions a{display:inline-block;text-decoration:none;border-radius:9px;padding:9px 13px;color:white;font-weight:bold;font-size:13px}
+.contact-call{background:#16834a}
+.contact-whatsapp{background:#159b55}
 </style>
 </head>
 <body>
@@ -66,6 +75,24 @@ a{color:#1769aa}
 <h2>المخططات المنشورة</h2>
 <p class="muted">اختر مخططاً لمشاهدة القطع المتاحة وتفاصيلها.</p>
 <div id="publicPlans" class="grid">جارٍ تحميل المخططات...</div>
+
+<div class="contact-box">
+<h3>للتواصل والاستفسار</h3>
+<div class="contact-item">
+ <span class="contact-number">0096773747222</span>
+ <div class="contact-actions">
+  <a class="contact-call" href="tel:+96773747222">اتصال</a>
+  <a class="contact-whatsapp" href="https://wa.me/96773747222" target="_blank" rel="noopener">واتساب</a>
+ </div>
+</div>
+<div class="contact-item">
+ <span class="contact-number">00967717156949</span>
+ <div class="contact-actions">
+  <a class="contact-call" href="tel:+967717156949">اتصال</a>
+  <a class="contact-whatsapp" href="https://wa.me/967717156949" target="_blank" rel="noopener">واتساب</a>
+ </div>
+</div>
+</div>
 </div>
 <div id="publicDetail" class="panel hidden"></div>
 </section>
